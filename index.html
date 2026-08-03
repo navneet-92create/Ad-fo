@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD Foundation - Free Education For Every Child</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Modern Clean Color Palette (Cyan / Royal Blue / Warm Orange Accent) */
+        :root {
+            --primary: #0F62FE;
+            --primary-hover: #0043CE;
+            --accent: #FF8A00;
+            --accent-light: #FFF0E5;
+            --dark-navy: #0B132B;
+            --card-bg: #FFFFFF;
+            --body-bg: #F4F7FC;
+            --text-dark: #1C2541;
+            --text-muted: #5B6A82;
+            --border-light: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 7%;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .logo-container h1 {
+            font-size: 1.35rem;
+            color: var(--dark-navy);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-donate {
+            background: linear-gradient(135deg, var(--primary), #0043CE);
+            color: #FFF;
+            padding: 11px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 14px rgba(15, 98, 254, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn-donate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15, 98, 254, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 130px 7% 100px;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0B132B 0%, #1C2541 100%);
+            color: #FFFFFF;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-content img.central-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(15, 98, 254, 0.4);
+            object-fit: cover;
+            background: #FFF;
+        }
+
+        .hero-content h2 {
+            font-size: 3.2rem;
+            color: #FFFFFF;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero-content p.tagline {
+            font-size: 1.15rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p.desc {
+            color: #E2E8F0;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 18px 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Global Section Titles */
+        .section-title {
+            font-size: 2.3rem;
+            color: var(--dark-navy);
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        /* Founders Section */
+        .founders-section {
+            padding: 90px 7%;
+            background: #FFFFFF;
+            text-align: center;
+        }
+
+        .founders-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--body-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .founders-img-wrapper {
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .founders-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .founders-card h3 {
+            font-size: 2rem;
+            color: var(--dark-navy);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .founders-card p.title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .founders-card p.bio {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        /* Subjects Section */
+        .subjects-section {
+            padding: 90px 7%;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            padding: 32px 25px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(15, 98, 254, 0.12);
+        }
+
+        .card i {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            background: #EDF5FF;
+            width: 65px;
+            height: 65px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--dark-navy);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 90px 7%;
+            background: #FFFFFF;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 270px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(11, 19, 43, 0.9));
+            padding: 20px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Location Section */
+        .location-section {
+            padding: 80px 7%;
+            background: var(--body-bg);
+            text-align: center;
+        }
+
+        .location-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .location-box i.loc-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .location-box h3 {
+            font-size: 1.6rem;
+            color: var(--dark-navy);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .location-box p.address {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 45px 7% 25px;
+            background: var(--dark-navy);
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .footer-content p {
+            color: #A0AEC0;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: #FFFFFF;
+            margin: 0 12px;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="AD Foundation Logo">
+            <h1>AD FOUNDATION</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#founders">Founders</a></li>
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+        </nav>
+        <a href="#location" class="btn-donate">Visit Us</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="logo.png" alt="AD Foundation Logo" class="central-logo">
+            <h2>AD FOUNDATION</h2>
+            <p class="tagline">EDUCATE • EMPOWER • ELEVATE</p>
+            <p class="desc">
+                Empowering the next generation by providing 100% free high-quality education to every child. We bridge the gap between basic learning and modern tech skills.
+            </p>
+            <a href="#classes" class="btn-donate">Explore Free Classes</a>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="founders-section" id="founders">
+        <h2 class="section-title">Meet Our Founders</h2>
+        <p class="section-subtitle">The visionaries behind AD Foundation's mission to educate every child.</p>
+
+        <div class="founders-card">
+            <div class="founders-img-wrapper">
+                <img src="founders.png" alt="Rakhi Luthra & Evan Luthra">
+            </div>
+            <h3>Rakhi Luthra & Evan Luthra</h3>
+            <p class="title">Founders & Visionary Leaders</p>
+            <p class="bio">
+                Driven by a passionate commitment to social impact and quality education, Rakhi Luthra and Evan Luthra established AD Foundation to empower underprivileged children through free education, technology literacy, and modern skill development.
+            </p>
+        </div>
+    </section>
+
+    <!-- Subjects / Classes Offered -->
+    <section class="subjects-section" id="classes">
+        <h2 class="section-title">Free Classes We Provide</h2>
+        <p class="section-subtitle">Comprehensive courses designed for foundational knowledge & future technologies.</p>
+
+        <div class="grid-container">
+            <div class="card">
+                <i class="fa-solid fa-language"></i>
+                <h3>English Class</h3>
+                <p>Building strong grammar, vocabulary, and confident spoken English communication skills.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-desktop"></i>
+                <h3>Computer Class</h3>
+                <p>Teaching essential computer operations, software tools, and digital literacy basics.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>AI Class</h3>
+                <p>Introducing modern Artificial Intelligence tools, prompt engineering, and future tech concepts.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-palette"></i>
+                <h3>Graphic Class</h3>
+                <p>Unlocking creativity through digital art, image editing, design fundamentals, and media tools.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-flask"></i>
+                <h3>Science Class</h3>
+                <p>Exploring fundamental scientific principles through interactive models and curious discovery.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-calculator"></i>
+                <h3>Maths Class</h3>
+                <p>Strengthening logic, problem-solving, and core mathematical concepts step-by-step.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Classroom Life & Activities</h2>
+        <p class="section-subtitle">Glimpse into our daily learning environment and interactive practical sessions.</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="gallery-1.jpg" alt="Classroom Interactive Session">
+                <div class="gallery-overlay">Interactive Classroom Learning</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-2.jpg" alt="Practical Hands-on Activity">
+                <div class="gallery-overlay">Hands-on Practical & Group Activities</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-3.jpg" alt="Dedicated Study Hours">
+                <div class="gallery-overlay">Focused Study & Guidance Sessions</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-4.jpg" alt="Self Study Section">
+                <div class="gallery-overlay">Reading & Writing Practice</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-5.jpg" alt="Smart Class Tech Training">
+                <div class="gallery-overlay">Digital & Tech Training Class</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="location">
+        <h2 class="section-title">Our Center Location</h2>
+        <p class="section-subtitle">Come visit our learning center in Noida.</p>
+
+        <div class="location-box">
+            <i class="fa-solid fa-location-dot loc-icon"></i>
+            <h3>AD FOUNDATION CENTER</h3>
+            <p class="address"><i class="fa-solid fa-map-pin"></i> NOIDA SEC-92 A-17</p>
+            <p style="color: var(--text-muted); font-size: 0.98rem; margin-bottom: 22px;">
+                Providing free classes and complete mentorship to all students locally.
+            </p>
+            <a href="https://maps.google.com/?q=Noida+Sector+92+A17" target="_blank" class="btn-donate">
+                <i class="fa-solid fa-directions"></i> Get Directions
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>AD FOUNDATION</h3>
+            <p>Founders: Rakhi Luthra & Evan Luthra | Location: NOIDA SEC-92 A-17</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 AD Foundation. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
